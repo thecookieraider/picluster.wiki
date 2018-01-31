@@ -71,4 +71,4 @@ To enable RSA encryption on your Pi, perform the following:
 
 And you're done! To use your newly enabled RSA exchange on Windows with PuTTY, go to Connection->SSH->Auth and go to `Private key file for authentication`. Hit `Browse...` and find your private key. For MacOS, refer to [this](https://support.rackspace.com/how-to/logging-in-with-an-ssh-private-key-on-linuxmac/)
 
-For our cluster we chose to go with RSA encryption.
+**For our cluster we chose to go with RSA encryption.**
