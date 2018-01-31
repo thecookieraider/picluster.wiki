@@ -22,6 +22,8 @@ You should now be at the command prompt, ready to go.
 
 Your pi in its default state is extremely vulnerable to hacking attempts from anyone with an internet connection. Leaving your pi with its default password and no extra precautions in place is just asking for trouble.
 
+**Securing your Pi's SSH server does just that: it secures the SSH server. If someone can still get to your Pi physically, these precautions are mute**
+
 Shortly I will detail two methods to bulletproof your Pi's ssh server, but first we need to change the port that your Pi's SSH server listens on. The default port 22 allows for anyone with the Pi's ip to attempt a brute force hack. While changing the port doesn't provide much extra security, it does cut down the amount of brute force attempts by hackers by quite a bit (if you're curious about how often your Pi experiences a brute force hack, check your /var/log/auth.log after a couple of days and see all the failed attempts at logging into your Pi from computers that aren't even in the same state as you).
 
 To change your Pi's SSH port:
@@ -44,7 +46,7 @@ There are a couple of things you can do to accomplish in order to secure your Pi
 
 If you rely on your password to guard against intruders you'll need to change it from the default password pronto. Simply run `passwd` in the terminal and follow the steps to set your new password. Make it a good one.
 
-After changing your password, install fail2ban. This is a program that examines your Pi's log files and checks them for suspicious activity. It stops login attempts from suspicious IP addresses and from addresses that have failed to login too many times on one too many occasions.
+After changing your password, install Fail2ban. This is a program that examines your Pi's log files and checks them for suspicious activity. It stops login attempts from suspicious IP addresses and from addresses that have failed to login too many times on one too many occasions.
 
 To install Fail2ban, simply run the following command
 
