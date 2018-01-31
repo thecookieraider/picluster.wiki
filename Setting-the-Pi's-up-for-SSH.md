@@ -12,3 +12,6 @@ As of the November 2016 release of Raspbian the SSH server is disabled by defaul
 * Choose `Yes`
 * Follow the prompts and finish by closing the config
 
+# Enhance your Pi's security
+
+
