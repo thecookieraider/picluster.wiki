@@ -22,7 +22,7 @@ You should now be at the command prompt, ready to go.
 
 Your pi in its default state is extremely vulnerable to hacking attempts from anyone with an internet connection. Leaving your pi with its default password and no extra precautions in place is just asking for trouble.
 
-**Securing your Pi's SSH server does just that: it secures the SSH server. If someone can still get to your Pi physically, these precautions are mute**
+**Securing your Pi's SSH server does just that: it secures the SSH server. If someone can still get to your Pi physically, these precautions are made mute**
 
 Shortly I will detail two methods to bulletproof your Pi's ssh server, but first we need to change the port that your Pi's SSH server listens on. The default port 22 allows for anyone with the Pi's ip to attempt a brute force hack. While changing the port doesn't provide much extra security, it does cut down the amount of brute force attempts by hackers by quite a bit (if you're curious about how often your Pi experiences a brute force hack, check your /var/log/auth.log after a couple of days and see all the failed attempts at logging into your Pi from computers that aren't even in the same state as you).
 
@@ -37,7 +37,7 @@ To change your Pi's SSH port:
 
 And that's it!
 
-There are a couple of things you can do to accomplish in order to secure your Pi and protect it from unwanted guests. You can do this one of two ways:
+There are a couple of things you can do in order to secure your Pi and protect it from unwanted guests. You can do this one of two ways:
 
 * Rely on password based authentication
 * Rely on key based authentication
@@ -54,13 +54,13 @@ To install Fail2ban, simply run the following command
 
 Then you need to copy the newly generated `jail.conf` found in the newly generated `/etc/fail2ban` folder to `jail.local`. You can do this using the following command: `sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`
 
-The default settings for Fail2Ban are reasonable, but if you want to change how many login attempts someone gets before they are banned or how long someone is banned from SSHing after failing the set amount of times, you can take a look at `/etc/fail2ban/jail.local` by doing `sudo nano /etc/fail2ban/jail.local` and scrolling down to the line with only `[ssh]` on it. Below this line are the settings that Fail2Ban has in place for the ssh server. If you want to adjust ban time, add a new line below `maxretry` with `bantime = [ban time in seconds]`. Save the file and exit nano when finished.
+The default settings for Fail2Ban are reasonable, but if you want to change how many login attempts someone gets before they are banned or how long someone is banned from SSHing after failing the set amount of times, you can take a look at `/etc/fail2ban/jail.local` by doing `sudo nano /etc/fail2ban/jail.local` and scrolling down to the line with only `[ssh]` on it. Below this line are the settings that Fail2Ban has in place for the ssh server. If you want to adjust ban time, add a new line below `maxretry` with `bantime = [ban time in seconds]`. Save the file and exit nano when finished (CTRL+O and then CTRL+X).
 
 ## Rely on key based authentication
 
-Relying on the RSA key exchange is many times more secure than password based authentication. Simply put, this key exchange requires that the client has a randomly generated private key and that the remote server (the Pi in this case) has a randomly generated public key that is mathematically tied to the private key. The Pi knows an authorized user if it has a public key that goes with the private key of the user. It is important to realize that the public key is not the important component in this system: the private key is. If the private key is exposed, your Pi is exposed. It is actually impossible to reverse engineer a private key from a public key or to guess and check a private key, so the only way that this authentication method is broken is through the private key being made public to malicious individuals.
+Relying on the RSA key exchange is many times more secure than password based authentication. Simply put, this key exchange requires that the client has a randomly generated private key and that the remote server (the Pi in this case) has a randomly generated public key that is mathematically tied to the private key. The Pi knows an authorized user if it has a public key that goes with the private key of the user. It is important to realize that the public key is not the important component in this system: the private key is. If the private key is exposed, your Pi's SSH server is exposed. It is actually impossible to reverse engineer a private key from a public key or to guess and check a private key, so the only way that this authentication method is broken is through the private key being made public to malicious individuals.
 
-**If you intend to SSH into the Pi from multiple devices, you will need to perform steps 1, 2, 3 and 5 for every device**
+**If you intend to SSH into the Pi from multiple devices, you will need to perform steps 1, 2, 3 and 5 for every device. This extra work is the main detractor from this method of authentication, but if you're serious about securing  your Pi's SSH server, it is well worth it**
 
 To enable RSA encryption on your Pi, perform the following:
 
