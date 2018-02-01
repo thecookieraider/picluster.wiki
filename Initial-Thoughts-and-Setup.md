@@ -8,4 +8,4 @@ Since Raspberry Pis (at the time) lack internal storage, it is mandatory that yo
 
 After imaging our 3 micro sd cards with Raspbian Stretch we simply popped them into our Pis, hooked up our peripherals and moved onto the next step: updating the Pi's packages.
 
-To update your Pi's software to the latest versions, simply run the following command in the terminal: `sudo apt-update && sudo apt-upgrade`. If you are prompted for a password, enter in `raspbian`. After the Pi is done updating after some time, you can move on to the next crucial step: [enabling and securing your SSH server](https://github.com/thecookieraider/picluster/wiki/Setting-the-Pi's-up-for-SSH)
+To update your Pi's software to the latest versions, simply run the following command in the terminal: `sudo apt-update && sudo apt-upgrade`. If you are prompted for a password, enter in `raspbian`. These updates will take some time, so be patient. After you have finished upgrading, you can move on to the next crucial step: [enabling and securing your SSH server](https://github.com/thecookieraider/picluster/wiki/Setting-the-Pi's-up-for-SSH)
