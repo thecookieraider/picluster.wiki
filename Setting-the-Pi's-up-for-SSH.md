@@ -60,7 +60,7 @@ The default settings for Fail2Ban are reasonable, but if you want to change how 
 
 Relying on the RSA key exchange is many times more secure than password based authentication. Simply put, this key exchange requires that the client has a randomly generated private key and that the remote server (the Pi in this case) has a randomly generated public key that is mathematically tied to the private key. The Pi knows an authorized user if it has a public key that goes with the private key of the user. It is important to realize that the public key is not the important component in this system: the private key is. If the private key is exposed, your Pi's SSH server is exposed. It is actually impossible to reverse engineer a private key from a public key or to guess and check a private key, so the only way that this authentication method is broken is through the private key being made public to malicious individuals.
 
-**If you intend to SSH into the Pi from multiple devices, you will need to perform steps 1, 2, 3 and 5 for every device. This extra work is the main detractor from this method of authentication, but if you're serious about securing  your Pi's SSH server, it is well worth it**
+**If you intend to SSH into the Pi from multiple devices, you will need to perform steps 1, 2, 3, 5 and 7 for every device. This extra work is the main detractor from this method of authentication, but if you're serious about securing  your Pi's SSH server, it is well worth it**
 
 To enable RSA encryption on your Pi, perform the following:
 
@@ -70,6 +70,7 @@ To enable RSA encryption on your Pi, perform the following:
 4. SSH into your pi and run the following command `sudo mkdir $HOME/.ssh && sudo touch $HOME/.ssh/authorized_keys`
 5. Run `nano $HOME/.ssh/authorized_keys` and paste your public key into this file. Save and exit the file.
 6. Now run `nano /etc/ssh/sshd_config` and find the lines `ChallengeResponseAuthentication`, `PasswordAuthenticaion` and `UsePAM` and set values to `no`
+7. Restart the ssh server by performing `sudo service ssh restart`
 
 And you're done! To use your newly enabled RSA exchange on Windows with PuTTY, go to Connection->SSH->Auth and go to `Private key file for authentication`. Hit `Browse...` and find your private key. For MacOS, refer to [this](https://support.rackspace.com/how-to/logging-in-with-an-ssh-private-key-on-linuxmac/)
 
